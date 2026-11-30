@@ -1,44 +1,59 @@
 {
   "case_id": "DEMO-NOT-A-REAL-CASE",
-  "status": "partial",
-  "note": "示意输出，非真实案例结果；所有实体/数值/路径均为占位示意，不代表任何真实材料。",
+  "status": "success",
+  "note": "填写粒度示范（非真实案例）：展示每个字段应填到什么程度。真实执行须用 case.json 材料替换所有示例值；本文件不作为答案提交。",
   "method": "GAE",
   "artifacts": {
-    "editable_source": "<示意：可编辑源文件路径>",
+    "editable_source": "/app/output/graphical_abstract.svg",
     "export": [
-      "<示意：导出件路径>"
+      "/app/output/graphical_abstract.pdf",
+      "/app/output/graphical_abstract.png"
     ],
-    "source_map": "<示意：元素/页→来源映射>"
+    "source_map": "narrative_ledger.json：四要素各一条 source_anchor"
   },
   "evidence_map": {
-    "示意条目": {
-      "claim": "<示意主张>",
-      "source": "<示意来源定位>"
+    "problem": {
+      "claim": "现有方法在 X 场景耗时长（示例）",
+      "role": "problem",
+      "source_anchor": "materials[0].pdf 摘要第2句"
+    },
+    "method": {
+      "claim": "提出 Y 方法（示例）",
+      "role": "method",
+      "source_anchor": "materials[0].pdf 方法节首段"
+    },
+    "result": {
+      "claim": "耗时降低 30%（示例）",
+      "role": "result",
+      "value": "30%",
+      "source_anchor": "materials[0].pdf 结果节表1"
+    },
+    "conclusion": {
+      "claim": "方法可推广（示例）",
+      "role": "conclusion",
+      "source_anchor": "materials[0].pdf 结论节"
     }
   },
   "export_checks": {
-    "format": "<示意>",
-    "resolution": "<示意>",
-    "font": "<示意>",
-    "color": "<示意>",
-    "linewidth": "<示意>"
+    "format": "SVG/PDF/PNG（实际导出）",
+    "resolution": "PNG 600 dpi（实测）",
+    "font": "字体名+嵌入（探测）",
+    "color": "RGB（实测）",
+    "linewidth": "最小线宽 pt（实测）",
+    "size_px": "1200x675（按期刊要求实测）"
   },
   "usage_gain_evidence": {
-    "baseline": "<示意：不用本方法会怎么做>",
-    "quality_delta": "<示意：实际多做了什么>",
-    "verification": "<示意：依据产物>"
+    "baseline": "基础 Agent 堆元素、叙事乱、主结论被淹没",
+    "quality_delta": "四要素台账驱动动线布局，逐要素锚定来源、主结论突出",
+    "verification": "narrative_ledger.json 四要素可回链；graphical_abstract.svg 分层可编辑"
   },
-  "uncertainties": [
-    "<示意：无法取得项及原因>"
-  ],
-  "human_review_items": [
-    "<示意：需人工确认项>"
-  ],
+  "uncertainties": [],
+  "human_review_items": [],
   "change_log": [
     {
-      "step": 0,
-      "action": "<示意动作>",
-      "reason": "<示意原因>"
+      "step": 1,
+      "action": "抽取四要素并逐条锚定来源与视觉",
+      "reason": "保证叙事与可核验"
     }
   ]
 }
