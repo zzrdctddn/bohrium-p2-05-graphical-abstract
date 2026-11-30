@@ -9,7 +9,9 @@
       "/app/output/graphical_abstract.pdf",
       "/app/output/graphical_abstract.png"
     ],
-    "source_map": "narrative_ledger.json：四要素各一条 source_anchor"
+    "source_map": "narrative_ledger.json：四要素各一条 source_anchor",
+    "build_report": "build_report.json（构建器产物清单：ok/元素数/图层数/missing_source_anchor）",
+    "spec": "spec.json（填入真实材料内容后交给构建器）"
   },
   "evidence_map": {
     "problem": {
