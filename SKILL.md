@@ -1,7 +1,7 @@
 ---
 name: ga-abstract
 description: 面向「Graphical Abstract（图形摘要）」任务的 Agent Skill：依据论文材料把核心问题—方法—结果—结论浓缩成一眼可读、元素可溯源、可编辑、可合规导出的图形摘要。当用户要求Graphical Abstract（图形摘要）、需要可编辑源文件与合规导出件、并要求每个关键元素/每页可回溯来源时使用。输出含核心账本、可编辑主产物、导出检查与自检结果。
-version: 11.0.0
+version: 6.0.0
 license: MIT
 ---
 
