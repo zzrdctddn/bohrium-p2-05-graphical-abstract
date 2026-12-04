@@ -18,6 +18,13 @@ license: MIT
 3. 硬检查：阅读顺序为问题→方法→结果→结论；颜色/长度/面积与数据逐项对应且灰度可读；图例、比例尺、单位、条件齐全；不得出现材料外实体或数值；导出检查只写实测参数。
 4. `result.json` 的 `evidence_map` 逐条指向面板/图元与来源，`status` 如实；本节优先于信息图式装饰。
 
+### v21 交付闸（§0 之后、交付前执行）
+
+1. `result.json` 取 `output_contract` 与本节字段并集，新增 `workorder_checks`：键为本工作单每条硬检查，值为 `{"passed": true|false, "evidence": "<产物文件/图层/页码/表行>"}`；任一 false 同时写入 `uncertainties`，禁止空对象或全 true 无证据。
+2. 主产物与 `evidence_map` 一一对应：每个关键图元/面板/页在映射表中恰好一条。四面板（问题/方法/结果/结论）齐全，每面板至少一条来源证据；图例与数据编码逐项对应。 PPTX 类另写 `preserved_elements`（起始 deck 的母版/版式/占位符/页脚逐项列出；无起始 deck 写 `not_provided`）。
+3. 先落盘 `result.json` + 主产物，再补检查；预算不足保留诚实 `partial`，不得因补检查把已有文件覆盖成空文件。
+4. 导出件只写实测参数；未实测项标 `not_measured`，不得照抄示例值。
+
 ## 1. 执行流程（严格按顺序，预算 64 请求 / 900 秒）
 
 1. **先落盘**：立即在 `/app/output/result.json` 写入 `{"case_id": "<原样回填>", "status": "partial"}`，确保预算耗尽也有文件。
